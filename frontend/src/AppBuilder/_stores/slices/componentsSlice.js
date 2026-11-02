@@ -38,6 +38,7 @@ import {
 import { extractQueryReferences } from '@/AppBuilder/_utils/queryPanel';
 import { createDefaultFlexChildLayout } from '@/AppBuilder/Widgets/FlexContainer/flexContainer.utils';
 import { isSdkComponentType } from '@/AppBuilder/_helpers/sdkComponentTypes';
+import { utilityFuncForNameSeed } from '@/_helpers/utils';
 
 // ======================
 // SECTION: Query re-run on dependency change
@@ -3369,7 +3370,9 @@ export const createComponentsSlice = (set, get) => ({
       // If name is valid then use the same name but if not then fallback to old flow and compute component name
       const componentName = !isExistingName
         ? initialComponentName
-        : computeComponentName(componentDefinition.component.component, currentComponents);
+        : computeComponentName(utilityFuncForNameSeed(componentDefinition), currentComponents, undefined, {
+            skipRegistry: isSdkComponentType(componentDefinition.component.component),
+          });
 
       const getComponentProperties = (componentDefinition) => {
         const properties = componentDefinition.component.definition?.properties;
